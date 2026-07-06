@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spanish Learning Curriculum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ======================================================
+       CSS Custom Properties
+    ====================================================== */
+    :root {
+      --ink:        #1a1410;
+      --parchment:  #f5f0e8;
+      --gold:       #c4922a;
+      --verdigris:  #3d6b5e;
+      --rust:       #8b3a2a;
+
+      --unit1: #2a5c8b;
+      --unit2: #3d7a4a;
+      --unit3: #b85c1a;
+      --unit4: #6b3d8b;
+      --unit5: #1a7a7a;
+      --unit6: #7a6a1a;
+
+      --text:       #2a2015;
+      --text-muted: #6b5e4a;
+      --card-bg:    #ffffff;
+      --border:     #d4c9b0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--parchment);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ======================================================
+       Masthead
+    ====================================================== */
+    .masthead {
+      background: var(--ink);
+      color: var(--parchment);
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+    }
+    .masthead .overline {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .masthead h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+    .masthead .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #c8b89a;
+      margin-bottom: 1.4rem;
+    }
+    .masthead .thesis {
+      font-size: 0.97rem;
+      color: #a89a7a;
+      max-width: 660px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* ======================================================
+       Sticky Nav
+    ====================================================== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--ink);
+      border-bottom: 2px solid var(--gold);
+      padding: 0.45rem 1rem;
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav button {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: transparent;
+      color: #c8b89a;
+      border: 1px solid #4a3d2a;
+      border-radius: 3px;
+      padding: 0.38rem 0.7rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .nav button:hover,
+    .nav button.active {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+
+    /* ======================================================
+       Main content
+    ====================================================== */
+    .content {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* Section show/hide */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Section header */
+    .section-header { margin-bottom: 2rem; }
+    .section-header .unit-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.45rem;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 700px;
+      font-size: 0.97rem;
+    }
+
+    /* ======================================================
+       Unit Card
+    ====================================================== */
+    .unit-card {
+      background: var(--card-bg);
+      border-radius: 6px;
+      border-left: 5px solid var(--gold);
+      box-shadow: 0 1px 5px rgba(0,0,0,0.07);
+      margin-bottom: 2.5rem;
+      overflow: hidden;
+    }
+    .unit-card[data-unit="1"] { border-left-color: var(--unit1); }
+    .unit-card[data-unit="2"] { border-left-color: var(--unit2); }
+    .unit-card[data-unit="3"] { border-left-color: var(--unit3); }
+    .unit-card[data-unit="4"] { border-left-color: var(--unit4); }
+    .unit-card[data-unit="5"] { border-left-color: var(--unit5); }
+    .unit-card[data-unit="6"] { border-left-color: var(--unit6); }
+
+    .card-header { padding: 1.5rem 1.75rem 1rem; }
+    .card-header .era-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    .card-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+    .card-header .description {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* ======================================================
+       Callout box
+    ====================================================== */
+    .callout {
+      background: #faf0eb;
+      border-left: 4px solid var(--rust);
+      margin: 0 1.75rem 1.5rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 0 4px 4px 0;
+    }
+    .callout .callout-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 0.35rem;
+      font-weight: 500;
+    }
+    .callout p {
+      font-size: 0.9rem;
+      color: #5a3020;
+      line-height: 1.65;
+    }
+
+    /* ======================================================
+       Resource Grid
+    ====================================================== */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+    }
+    .resource-column { padding: 1.2rem 1.5rem; }
+    .resource-column + .resource-column { border-left: 1px solid var(--border); }
+    .resource-column h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.63rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .resource-item {
+      margin-bottom: 0.9rem;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    .resource-item .resource-name {
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+    }
+    .resource-item a { color: var(--gold); text-decoration: none; }
+    .resource-item a:hover { text-decoration: underline; }
+    .resource-item .resource-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 0.1rem;
+    }
+
+    /* ======================================================
+       Badges
+    ====================================================== */
+    .badge-free {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      background: var(--verdigris);
+      color: #fff;
+      padding: 0.1rem 0.33rem;
+      border-radius: 2px;
+      vertical-align: middle;
+      margin-left: 0.2rem;
+    }
+    .badge-type {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.1rem 0.33rem;
+      border-radius: 2px;
+      vertical-align: middle;
+      margin-right: 0.2rem;
+    }
+    .badge-reader  { background: #2a5c8b; color: #fff; }
+    .badge-watch   { background: #6b3d8b; color: #fff; }
+    .badge-listen  { background: #3d7a4a; color: #fff; }
+    .badge-practice{ background: #b85c1a; color: #fff; }
+    .badge-explore { background: #1a7a7a; color: #fff; }
+
+    /* ======================================================
+       Situation blocks (Unit 2)
+    ====================================================== */
+    .situation-block {
+      margin: 0 1.75rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .situation-block h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.7rem 1.2rem;
+      background: #f0ebe0;
+      border-bottom: 1px solid var(--border);
+    }
+    .situation-body {
+      padding: 1rem 1.2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      font-size: 0.875rem;
+    }
+    .vocab-list { list-style: none; }
+    .vocab-list li {
+      padding: 0.22rem 0;
+      border-bottom: 1px solid #e8e0d0;
+      font-size: 0.84rem;
+    }
+    .vocab-list li:last-child { border-bottom: none; }
+    .dialogue {
+      background: #fafaf5;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.75rem;
+      font-size: 0.82rem;
+      line-height: 1.75;
+    }
+    .dialogue p { margin-bottom: 0.15rem; }
+    .dialogue .speaker {
+      font-weight: 600;
+      color: var(--gold);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+    }
+
+    /* ======================================================
+       Weekly rhythm table (Unit 6)
+    ====================================================== */
+    .rhythm-wrap { margin: 0 1.75rem 1.5rem; }
+    .rhythm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .rhythm-table th {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.63rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 2px solid var(--border);
+      background: #f8f3e8;
+    }
+    .rhythm-table td {
+      padding: 0.58rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .rhythm-table tr:last-child td { border-bottom: none; }
+    .rhythm-table .day {
+      font-weight: 600;
+      color: var(--gold);
+      font-family: 'DM Mono', monospace;
+      white-space: nowrap;
+    }
+
+    /* ======================================================
+       Progress Tracker
+    ====================================================== */
+    .tracker-hero {
+      background: var(--ink);
+      color: var(--parchment);
+      border-radius: 6px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .tracker-hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      margin-bottom: 1rem;
+    }
+    .progress-bar-wrap {
+      background: rgba(255,255,255,0.14);
+      border-radius: 999px;
+      height: 10px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+    .progress-stats {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.73rem;
+      color: #a89a7a;
+    }
+    .progress-stats strong { color: var(--gold); }
+    .btn-reset {
+      margin-left: auto;
+      background: transparent;
+      border: 1px solid #4a3d2a;
+      color: #a89a7a;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.63rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .btn-reset:hover { border-color: var(--rust); color: #e8a090; }
+
+    /* Tracker groups */
+    .tracker-group { margin-bottom: 2rem; }
+    .tracker-group-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.45rem 0;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .group-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Tracker items */
+    .tracker-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 4px;
+      margin-bottom: 0.25rem;
+      cursor: pointer;
+      transition: background 0.13s;
+      user-select: none;
+    }
+    .tracker-item:hover { background: rgba(0,0,0,0.035); }
+    .tracker-item.checked { opacity: 0.5; }
+    .tracker-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .item-content { flex: 1; }
+    .item-name { font-size: 0.88rem; font-weight: 600; display: block; }
+    .item-meta { font-size: 0.78rem; color: var(--text-muted); display: block; }
+    .item-time {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* ======================================================
+       Responsive
+    ====================================================== */
+    @media (max-width: 760px) {
+      .resource-grid { grid-template-columns: 1fr; }
+      .resource-column + .resource-column { border-left: none; border-top: 1px solid var(--border); }
+      .situation-body { grid-template-columns: 1fr; }
+      .rhythm-table { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     Masthead
+============================================================ -->
+<header class="masthead">
+  <div class="overline">A personalized study plan</div>
+  <h1>Spanish Learning Curriculum</h1>
+  <p class="subtitle">From Comprehension to Conversation</p>
+  <p class="thesis">You already understand more than you can say -- this plan closes that gap by shifting weight toward speaking, retrieval, and real output from the very first week.</p>
+</header>
+
+<!-- ============================================================
+     Sticky Navigation
+============================================================ -->
+<nav class="nav" id="main-nav">
+  <button class="active" onclick="showSection('unit1', this)">Unit 1: Input</button>
+  <button onclick="showSection('unit2', this)">Unit 2: Everyday</button>
+  <button onclick="showSection('unit3', this)">Unit 3: Speaking</button>
+  <button onclick="showSection('unit4', this)">Unit 4: Immersion</button>
+  <button onclick="showSection('unit5', this)">Unit 5: Kubo</button>
+  <button onclick="showSection('unit6', this)">Unit 6: Long Game</button>
+  <button onclick="showSection('tracker', this)">Progress Tracker</button>
+</nav>
+
+<!-- ============================================================
+     Main Content
+============================================================ -->
+<main class="content">
+
+  <!-- ====================================================
+       UNIT 1: Comprehensible Input Foundation
+  ==================================================== -->
+  <section id="unit1" class="section active">
+    <div class="section-header">
+      <div class="unit-number">Unit 01</div>
+      <h2>Comprehensible Input Foundation</h2>
+      <p>You already responded to TPRS -- that instinct is correct. This unit extends it with readers that step just past Esperanza, plus podcasts and video that follow the same acquisition logic.</p>
+    </div>
+
+    <div class="unit-card" data-unit="1">
+      <div class="card-header">
+        <div class="era-label">Level: A2 -- Beginner to Intermediate</div>
+        <h3>TPRS Readers: Your Next Steps After Esperanza</h3>
+        <p class="description">Esperanza sits at high-novice to low-intermediate. The titles below are at that level or step just past it -- staying in the i+1 zone where acquisition happens fastest. The Brandon Brown books are by the same author (Carol Gaab) so the storytelling style will feel immediately familiar.</p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-label">Why this works for your specific problem</div>
+        <p>Your receptive skills are already strong. More story-driven reading at volume keeps vocabulary in active memory and gives your brain a model for how Spanish flows -- quiet rehearsal for the output you will do in Unit 3. The goal here is fluency through volume, not more comprehension practice.</p>
+      </div>
+
+      <div class="resource-grid">
+        <div class="resource-column">
+          <h4>Books / Readers</h4>
+
+          <div class="resource-item">
+            <span class="resource-name">Brandon Brown quiere un perro</span>
+            <span class="resource-meta">Carol Gaab. Same author as Esperanza, lighter vocabulary load. Ideal first step after Esperanza. TPRS Publishing.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Brandon Brown dice la verdad</span>
+            <span class="resource-meta">Carol Gaab. Sequel with slightly higher complexity. Same satisfying story structure.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Patricia va a California</span>
+            <span class="resource-meta">Carol Gaab. Higher intermediate vocabulary, California setting. Direct follow-on to Esperanza's world and author voice.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Pick One! by Blaine Ray</span>
+            <span class="resource-meta">Classic TPRS origin text. Very accessible, quick read. Good warmup or palate-cleanser between harder titles.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Pobre Ana</span>
+            <span class="resource-meta">Blaine Ray. One of the most-read TPRS novels. Simple, sympathetic narrator, present tense throughout.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Robo en la Noche</span>
+            <span class="resource-meta">Kristy Placido. TPRS Publishing. Mystery plot, Mexico setting, introduces past tense. Good stretch reader once you finish the above.</span>
+          </div>
+        </div>
+
+        <div class="resource-column">
+          <h4>Watch</h4>
+
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://www.youtube.com/@DreamingSpanish" target="_blank">Dreaming Spanish</a> <span class="badge-free">free</span></span>
+            <span class="resource-meta">YouTube channel with hundreds of hours sorted by level. Start with the "Super Beginner" and "Beginner" playlists. No translation, no grammar rules -- just stories told in Spanish. This mirrors TPRS exactly and is the single best free resource for your profile.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Dreaming Spanish Podcast <span class="badge-free">free</span></span>
+            <span class="resource-meta">Same content in audio form on Spotify and Apple Podcasts. Good for commutes or walks when you cannot watch a screen.</span>
+          </div>
+        </div>
+
+        <div class="resource-column">
+          <h4>Listen / Practice</h4>
+
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://coffebreakspanish.com" target="_blank">Coffee Break Spanish</a> <span class="badge-free">free (base)</span></span>
+            <span class="resource-meta">Scottish host, very clear pacing, structured episodes. Season 1 is genuinely A2-appropriate. Available free on all podcast apps.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">SpanishPod101 <span class="badge-free">free (limited)</span></span>
+            <span class="resource-meta">Large library. Free tier gives access to many episodes. Best used for short situational listening at A2. Available on their website and YouTube.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">The i+1 Principle (Krashen)</span>
+            <span class="resource-meta">You already know this from TPRS: you acquire language when input is slightly above your current level -- not way above it. Every title and playlist above is chosen to stay inside that zone. When something feels too hard, drop down a level. When everything feels easy, move up.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       UNIT 2: Everyday Situations
+  ==================================================== -->
+  <section id="unit2" class="section">
+    <div class="section-header">
+      <div class="unit-number">Unit 02</div>
+      <h2>Everyday Situations</h2>
+      <p>Groceries, restaurants, directions, and casual conversation -- each built as a mini-unit with core vocabulary, a sample dialogue, and a specific practice method.</p>
+    </div>
+
+    <!-- Groceries -->
+    <div class="unit-card" data-unit="2">
+      <div class="card-header">
+        <div class="era-label">Situation 1 of 4</div>
+        <h3>At the Grocery Store</h3>
+        <p class="description">Essential for real-world use. This vocabulary transfers directly to restaurant conversations, market visits, and any everyday errand in a Spanish-speaking context.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Why this works for your specific problem</div>
+        <p>Situational vocabulary creates predictable conversational slots. When you know exactly what a cashier might say, you stop freezing -- you have a script ready. That reduces the cognitive load that causes word-loss under real-time pressure.</p>
+      </div>
+      <div class="situation-block">
+        <h4>Core Vocabulary + Sample Dialogue</h4>
+        <div class="situation-body">
+          <ul class="vocab-list">
+            <li>el supermercado -- supermarket</li>
+            <li>la bolsa -- bag</li>
+            <li>el carrito -- shopping cart</li>
+            <li>la caja -- checkout / register</li>
+            <li>el precio -- price</li>
+            <li>el descuento -- discount</li>
+            <li>las verduras / la fruta -- vegetables / fruit</li>
+            <li>pesar -- to weigh</li>
+            <li>cuanto cuesta? -- how much does it cost?</li>
+            <li>me llevo esto -- I will take this</li>
+          </ul>
+          <div class="dialogue">
+            <p><span class="speaker">Cajera:</span> Buenas tardes. Todo junto?</p>
+            <p><span class="speaker">Tu:</span> Si, todo junto, gracias.</p>
+            <p><span class="speaker">Cajera:</span> Son diecisiete con cincuenta.</p>
+            <p><span class="speaker">Tu:</span> Pago con tarjeta, por favor.</p>
+            <p><span class="speaker">Cajera:</span> Perfecto. Aqui tiene su recibo.</p>
+            <p><span class="speaker">Tu:</span> Muchas gracias. Buen dia.</p>
+          </div>
+        </div>
+      </div>
+      <div class="resource-grid">
+        <div class="resource-column">
+          <h4>Vocabulary Resources</h4>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://ankiweb.net/shared/decks/spanish" target="_blank">Anki: Grocery vocabulary deck</a> <span class="badge-free">free</span></span>
+            <span class="resource-meta">Search "Spanish food" or "Spanish grocery" on AnkiWeb. Download and add to your daily review rotation.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Watch</h4>
+          <div class="resource-item">
+            <span class="resource-name">Spanish with Paul: Grocery video <span class="badge-free">free</span></span>
+            <span class="resource-meta">YouTube. Situational vocabulary with clear pronunciation. Search "grocery shopping Spanish Paul".</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Practice Method</h4>
+          <div class="resource-item">
+            <span class="resource-name">Pre-trip mental rehearsal</span>
+            <span class="resource-meta">Before your next grocery run, narrate the trip in Spanish in your head or in a voice memo. What do you need? How do you ask for it? Run the dialogue from memory without looking.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Restaurants -->
+    <div class="unit-card" data-unit="2">
+      <div class="card-header">
+        <div class="era-label">Situation 2 of 4</div>
+        <h3>Restaurants and Cafes</h3>
+        <p class="description">One of the most common real-world Spanish interactions. Ordering food is a short, predictable exchange -- ideal for building early confidence in live output.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Why this works for your specific problem</div>
+        <p>Restaurant Spanish is a closed vocabulary set -- there are only so many things a waiter will say to you. Mastering this situation completely means one entire conversation domain where you never freeze, and that confidence bleeds into other domains.</p>
+      </div>
+      <div class="situation-block">
+        <h4>Core Vocabulary + Sample Dialogue</h4>
+        <div class="situation-body">
+          <ul class="vocab-list">
+            <li>el menu / la carta -- menu</li>
+            <li>pedir / ordenar -- to order</li>
+            <li>la cuenta -- the bill</li>
+            <li>de primero / de segundo -- first / second course</li>
+            <li>para beber -- to drink</li>
+            <li>sin -- without (sin gluten, sin carne)</li>
+            <li>esta delicioso -- this is delicious</li>
+            <li>me trae...? -- could you bring me...?</li>
+            <li>para llevar -- to go</li>
+            <li>la propina -- tip</li>
+          </ul>
+          <div class="dialogue">
+            <p><span class="speaker">Mesero:</span> Lista para ordenar?</p>
+            <p><span class="speaker">Tu:</span> Si. Quisiera el pollo con arroz, por favor.</p>
+            <p><span class="speaker">Mesero:</span> Y para beber?</p>
+            <p><span class="speaker">Tu:</span> Un agua con limon, gracias.</p>
+            <p><span class="speaker">Mesero:</span> Algo mas?</p>
+            <p><span class="speaker">Tu:</span> No, eso es todo. Muchas gracias.</p>
+          </div>
+        </div>
+      </div>
+      <div class="resource-grid">
+        <div class="resource-column">
+          <h4>Vocabulary Resources</h4>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://ankiweb.net/shared/decks/spanish" target="_blank">Anki: Restaurant Spanish</a> <span class="badge-free">free</span></span>
+            <span class="resource-meta">Search "Spanish restaurant" on AnkiWeb. SpanishPod101 also publishes free PDF word lists by topic.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Watch</h4>
+          <div class="resource-item">
+            <span class="resource-name">Dreaming Spanish: food stories <span class="badge-free">free</span></span>
+            <span class="resource-meta">Search "comida" or "restaurante" on Dreaming Spanish YouTube. Real food vocabulary in context, comprehensible input style.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Practice Method</h4>
+          <div class="resource-item">
+            <span class="resource-name">Use one phrase at a real restaurant</span>
+            <span class="resource-meta">Before eating at any Latin American or Mexican restaurant, spend 3 minutes with the dialogue above. Try to use at least one Spanish phrase with the server. Even "gracias" counts as a win and builds the habit.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Directions -->
+    <div class="unit-card" data-unit="2">
+      <div class="card-header">
+        <div class="era-label">Situation 3 of 4</div>
+        <h3>Getting Directions</h3>
+        <p class="description">Spatial language uses commands, prepositions, and landmarks. This situation demands real-time listening and processing -- an excellent pressure-test for your production skills.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Why this works for your specific problem</div>
+        <p>Asking for directions is one situation where you have to listen and respond under real time pressure. Drilling it offline removes the panic so you can actually process the answer when it happens in real life.</p>
+      </div>
+      <div class="situation-block">
+        <h4>Core Vocabulary + Sample Dialogue</h4>
+        <div class="situation-body">
+          <ul class="vocab-list">
+            <li>a la derecha / izquierda -- right / left</li>
+            <li>sigue recto -- go straight ahead</li>
+            <li>doblar -- to turn</li>
+            <li>la cuadra / la manzana -- city block</li>
+            <li>el semaforo -- traffic light</li>
+            <li>cruzar -- to cross</li>
+            <li>cerca / lejos -- near / far</li>
+            <li>a dos cuadras -- two blocks away</li>
+            <li>perdon, como llego a...? -- how do I get to...?</li>
+            <li>puede repetir mas despacio? -- can you repeat more slowly?</li>
+          </ul>
+          <div class="dialogue">
+            <p><span class="speaker">Tu:</span> Perdon, como llego al mercado?</p>
+            <p><span class="speaker">Senora:</span> Sigue recto dos cuadras, luego dobla a la derecha en el semaforo.</p>
+            <p><span class="speaker">Tu:</span> Dos cuadras y luego a la derecha?</p>
+            <p><span class="speaker">Senora:</span> Exacto. Esta muy cerca.</p>
+            <p><span class="speaker">Tu:</span> Muchas gracias, muy amable.</p>
+          </div>
+        </div>
+      </div>
+      <div class="resource-grid">
+        <div class="resource-column">
+          <h4>Vocabulary Resources</h4>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://ankiweb.net/shared/decks/spanish" target="_blank">Anki: Directions + prepositions</a> <span class="badge-free">free</span></span>
+            <span class="resource-meta">Search "Spanish prepositions" on AnkiWeb. Spatial language needs heavy repetition to become automatic under pressure.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Watch</h4>
+          <div class="resource-item">
+            <span class="resource-name">SpanishPod101: Getting around <span class="badge-free">free (some eps)</span></span>
+            <span class="resource-meta">Several episodes specifically on asking for directions with audio dialogues. Free on YouTube.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Practice Method</h4>
+          <div class="resource-item">
+            <span class="resource-name">Google Maps in Spanish <span class="badge-free">free</span></span>
+            <span class="resource-meta">Change Google Maps voice to Spanish in your phone settings. As it gives directions, repeat them back out loud. Free, daily, zero extra time commitment.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Small talk -->
+    <div class="unit-card" data-unit="2">
+      <div class="card-header">
+        <div class="era-label">Situation 4 of 4</div>
+        <h3>Casual Conversation and Small Talk</h3>
+        <p class="description">The hardest situation because it is open-ended. But small talk follows predictable patterns -- weather, weekend plans, how you know someone. Learn those patterns cold.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Why this works for your specific problem</div>
+        <p>You freeze in conversation because the possible response space feels infinite. Small talk scripts shrink that space to something manageable. You are not memorizing phrases -- you are building retrieval anchors so your brain has something to grab during the millisecond before panic sets in.</p>
+      </div>
+      <div class="situation-block">
+        <h4>Core Phrases + Sample Dialogue</h4>
+        <div class="situation-body">
+          <ul class="vocab-list">
+            <li>que tal? / como te va? -- how's it going?</li>
+            <li>mas o menos -- so-so / more or less</li>
+            <li>que hiciste el finde? -- what did you do this weekend?</li>
+            <li>de donde eres? -- where are you from?</li>
+            <li>cuanto tiempo llevas aprendiendo? -- how long have you been learning?</li>
+            <li>todavia estoy aprendiendo -- I'm still learning</li>
+            <li>como se dice...? -- how do you say...?</li>
+            <li>no entendi, puedes repetir? -- I didn't understand, can you repeat?</li>
+          </ul>
+          <div class="dialogue">
+            <p><span class="speaker">Amigo:</span> Como te va?</p>
+            <p><span class="speaker">Tu:</span> Bien, un poco cansado pero bien. Y tu?</p>
+            <p><span class="speaker">Amigo:</span> Muy bien! Que hiciste el finde?</p>
+            <p><span class="speaker">Tu:</span> Fui al parque con mi familia. Fue muy agradable.</p>
+            <p><span class="speaker">Amigo:</span> Oi que hablas espanol!</p>
+            <p><span class="speaker">Tu:</span> Todavia estoy aprendiendo, pero me gusta mucho.</p>
+          </div>
+        </div>
+      </div>
+      <div class="resource-grid">
+        <div class="resource-column">
+          <h4>Vocabulary Resources</h4>
+          <div class="resource-item">
+            <span class="resource-name">Spanish conversation phrase PDF <span class="badge-free">free</span></span>
+            <span class="resource-meta">Search "Spanish conversation phrases PDF free." Print one and keep it at your desk for the first two weeks.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Watch</h4>
+          <div class="resource-item">
+            <span class="resource-name">Butterfly Spanish: Conversation videos <span class="badge-free">free</span></span>
+            <span class="resource-meta">YouTube. Ana explains conversation phrases with authentic Mexican Spanish. Warm, clear teaching style.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Practice Method</h4>
+          <div class="resource-item">
+            <span class="resource-name">Daily sentence stems (2 min)</span>
+            <span class="resource-meta">Each morning, complete 3 sentence stems aloud or in writing: "Ayer yo...", "Hoy voy a...", "Me gusta... porque...". Builds automatic retrieval in 2 minutes flat.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://www.hellotalk.com" target="_blank">HelloTalk text exchange</a> <span class="badge-free">free (base)</span></span>
+            <span class="resource-meta">Post a short casual message in Spanish to a language partner. Text only -- no video pressure. Lower stakes, same retrieval practice.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       UNIT 3: Speaking and Retrieval Practice
+  ==================================================== -->
+  <section id="unit3" class="section">
+    <div class="section-header">
+      <div class="unit-number">Unit 03 -- Core Unit</div>
+      <h2>Speaking and Retrieval Practice</h2>
+      <p>This is the core problem. You understand Spanish but cannot produce it under pressure. This unit is weighted heavily because output practice is the only way to close the comprehension-production gap -- more input alone will not do it.</p>
+    </div>
+
+    <div class="unit-card" data-unit="3">
+      <div class="card-header">
+        <div class="era-label">Technique: Shadowing</div>
+        <h3>Shadowing -- Train Your Mouth, Not Just Your Brain</h3>
+        <p class="description">Shadowing means listening to a native speaker and repeating exactly what they say, in real time, matching their rhythm, intonation, and speed. It forces your mouth to practice the physical act of producing Spanish -- which is what your brain needs most right now.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Why this works for your specific problem</div>
+        <p>The gap between comprehension and production is partly a motor problem. Your mouth does not yet know how to produce Spanish at speed. Shadowing builds that muscle memory the way musicians practice scales -- not for the content, but for the physical fluency. After 4 weeks of daily shadowing, most learners report that words come faster under pressure because the production pathway has been practiced directly.</p>
+      </div>
+      <div class="resource-grid">
+        <div class="resource-column">
+          <h4>How to Shadow</h4>
+          <div class="resource-item">
+            <span class="resource-name">Step 1 -- pick the right content</span>
+            <span class="resource-meta">Use Dreaming Spanish Super Beginner or Beginner videos. You need 95%+ comprehension. If you are guessing too much, the shadowing does not work.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Step 2 -- listen once for meaning</span>
+            <span class="resource-meta">Watch the full video or clip without shadowing first. Know the story before you shadow it.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Step 3 -- shadow at 0.75x speed</span>
+            <span class="resource-meta">Play again at slower speed. Repeat every sentence aloud slightly behind the speaker, matching tone and rhythm exactly. This is the uncomfortable part -- lean into it.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Step 4 -- normal speed</span>
+            <span class="resource-meta">After two passes at 0.75x, shadow at normal speed. Do this for 10-15 minutes per session.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Content to Shadow</h4>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://www.youtube.com/@DreamingSpanish" target="_blank">DS: Super Beginner playlist</a> <span class="badge-free">free</span></span>
+            <span class="resource-meta">Start here. Slow, clear, no translation. Perfect shadowing material.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">DS: Pablo stories <span class="badge-free">free</span></span>
+            <span class="resource-meta">Search "Pablo" on Dreaming Spanish YouTube. Pablo has a very clean, standard accent and paces himself at ideal shadowing speed. Great for building rhythm.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">DS: Beginner story playlists <span class="badge-free">free</span></span>
+            <span class="resource-meta">After Super Beginner, move to the Beginner playlist. Shadow the last 3 minutes of each video -- that is enough per session.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Coffee Break Spanish: Season 1 dialogues <span class="badge-free">free</span></span>
+            <span class="resource-meta">Short episode dialogues are ideal to shadow in one sitting. Available free on podcast apps.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Shadowing Tools</h4>
+          <div class="resource-item">
+            <span class="resource-name">YouTube speed control <span class="badge-free">free</span></span>
+            <span class="resource-meta">Gear icon on any YouTube video. Set to 0.75x. No extension needed.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://www.languagereactor.com" target="_blank">Language Reactor</a> <span class="badge-free">free (base)</span></span>
+            <span class="resource-meta">Chrome extension. Click any subtitle to replay that one sentence. Turns YouTube and Netflix into sentence-by-sentence shadowing tools. Invaluable.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-card" data-unit="3">
+      <div class="card-header">
+        <div class="era-label">Technique: Voice Memo Output</div>
+        <h3>The Voice Memo Method</h3>
+        <p class="description">Record yourself speaking Spanish for 2-3 minutes every day. No audience, no judgment. Just you and your phone describing your day, telling a story, or answering a prompt.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Why this works for your specific problem</div>
+        <p>The freeze response in conversation happens because the stakes feel high -- someone is waiting for you. Voice memos remove that pressure entirely. You can pause, restart, self-correct. Over time your brain builds retrieval speed because it has practiced retrieval hundreds of times in a safe setting. This is the single most recommended technique by polyglots for breaking through the comprehension-production wall.</p>
+      </div>
+      <div class="resource-grid">
+        <div class="resource-column">
+          <h4>How to Build the Habit</h4>
+          <div class="resource-item">
+            <span class="resource-name">Daily prompt: describe yesterday</span>
+            <span class="resource-meta">Every morning, record 1-2 minutes describing what you did the day before. Simple past tense. Do not stop for mistakes -- keep going even if you use a wrong word.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Prompt ideas when you go blank</span>
+            <span class="resource-meta">What I ate today. A movie I recently watched. My daily routine. A problem I solved. Something funny that happened. My ideal vacation. Describe the room you are sitting in.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Weekly review</span>
+            <span class="resource-meta">Once a week, listen to a recording from 7 days ago. Note 3 things you said well and 1 thing to improve. This builds metacognitive awareness without shame.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Spanish Journaling</h4>
+          <div class="resource-item">
+            <span class="resource-name">5 sentences before bed</span>
+            <span class="resource-meta">Write 5 sentences in Spanish in a notebook or the Day One app. No grammar checking during writing -- just produce. Read them aloud after writing. That reading-aloud step is the bridge to speaking.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://www.italki.com/community/notebook" target="_blank">italki Notebook</a> <span class="badge-free">free</span></span>
+            <span class="resource-meta">Post your journal entries publicly. Native speakers correct them for free. The corrections show you exactly where your gaps are.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Conversation Partners</h4>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://www.italki.com" target="_blank">italki</a></span>
+            <span class="resource-meta">Paid tutors and community tutors. Community tutors: $8-15/hr. Book 1x per week minimum. Tell your tutor specifically about the comprehension-production gap -- ask them to push for output, not just correction.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://www.hellotalk.com" target="_blank">HelloTalk</a> <span class="badge-free">free (base)</span></span>
+            <span class="resource-meta">Text and voice exchange with native Spanish speakers who want to learn English. Asynchronous -- no pressure to respond instantly. Great for building confidence before live sessions.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://www.tandem.net" target="_blank">Tandem</a> <span class="badge-free">free (base)</span></span>
+            <span class="resource-meta">Similar to HelloTalk. Find a Spanish speaker learning English and split session time 50/50.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://www.preply.com" target="_blank">Preply</a></span>
+            <span class="resource-meta">Similar to italki. Sometimes has better structured lesson options. Compare tutor prices and trial sessions across both platforms before committing.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-card" data-unit="3">
+      <div class="card-header">
+        <div class="era-label">Technique: Active Recall</div>
+        <h3>Retrieval Practice -- The Most Important Study Method You Are Not Doing</h3>
+        <p class="description">Passive input builds recognition. Active retrieval builds production. You need to practice pulling Spanish words out of memory, not just recognizing them when you see them. These are fundamentally different cognitive acts.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Why this works for your specific problem</div>
+        <p>Research consistently shows that testing yourself is more effective than re-reading or re-listening. When you struggle to retrieve a word and then find it, that struggle is exactly what builds durable memory. Anki is a retrieval practice tool -- not a flashcard tool. That distinction matters for how you use it.</p>
+      </div>
+      <div class="resource-grid">
+        <div class="resource-column">
+          <h4>Core Tools</h4>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://apps.ankiweb.net" target="_blank">Anki</a> <span class="badge-free">free (desktop/Android)</span></span>
+            <span class="resource-meta">Spaced repetition app. Desktop and Android are free. iOS is a one-time purchase. Use the "Spanish 5000 most common words" deck as your base. Limit new cards to 15 per day and review every day -- do not skip reviews.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://www.languagetransfer.org/spanish" target="_blank">Language Transfer: Spanish</a> <span class="badge-free">free</span></span>
+            <span class="resource-meta">Free audio course by Mihalis Eleftheriou. 40 short episodes. Uses the "thinking method" -- forces you to produce Spanish before hearing the answer. Perfectly designed for the comprehension-production gap.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Daily Exercises</h4>
+          <div class="resource-item">
+            <span class="resource-name">Picture description (2 min)</span>
+            <span class="resource-meta">Pick any photo -- your room, a camera roll photo, a stock image. Describe everything you see in Spanish for 2 minutes without stopping. Use simple sentences if complex ones are not coming.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Cloze sentences</span>
+            <span class="resource-meta">Write a sentence with a blank where a key word should go. Cover the answer. Retrieve the word aloud. This is what Anki does, but you can do it manually with any vocabulary list.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Progress Check</h4>
+          <div class="resource-item">
+            <span class="resource-name">The 5-minute challenge (weekly)</span>
+            <span class="resource-meta">Once a week, talk in Spanish for 5 uninterrupted minutes. Record it. Topic: anything you want. Track how many times you pause or switch to English. The goal is to reduce those numbers over time -- not eliminate them immediately.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       UNIT 4: Shows and Immersion
+  ==================================================== -->
+  <section id="unit4" class="section">
+    <div class="section-header">
+      <div class="unit-number">Unit 04</div>
+      <h2>Shows and Immersion</h2>
+      <p>Television immersion works best when paired with active techniques: dual subtitles, sentence replay, and targeted shadowing. Passive watching helps -- but these methods make it significantly more effective.</p>
+    </div>
+
+    <div class="unit-card" data-unit="4">
+      <div class="card-header">
+        <div class="era-label">Free / YouTube -- Start Here</div>
+        <h3>Shows Designed for Language Learners</h3>
+        <p class="description">These shows are designed or well-suited for language learners and are available at no cost. Extra en Espanol is the single best starting point for your level -- do not skip it in favor of more advanced shows.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Why this works for your specific problem</div>
+        <p>Shows designed for learners give you comprehensible visual input -- you understand the scene, which lets you focus on the language rather than the plot. That freed-up attention is exactly what you need to notice how native speakers form sentences, which is direct preparation for producing those same structures yourself.</p>
+      </div>
+      <div class="resource-grid">
+        <div class="resource-column">
+          <h4>Free (YouTube)</h4>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://www.youtube.com/results?search_query=extra+en+espanol+full+episode" target="_blank">Extra en Espanol</a> <span class="badge-free">free</span></span>
+            <span class="resource-meta">13 episodes. Slow, clear speech, situational vocabulary, heavy visual context. Think of it as "Friends designed for language learners." This is the best possible companion to your TPRS background -- same comprehensible input philosophy, in video form. Watch all 13 episodes before moving to native-speed content.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://www.youtube.com/results?search_query=peppa+pig+en+espanol+episodio" target="_blank">Peppa Pig en Espanol</a> <span class="badge-free">free</span></span>
+            <span class="resource-meta">YouTube. Simple vocabulary, 5-minute episodes, crystal-clear pronunciation. Sounds silly but is genuinely effective for A2 learners building listening stamina.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Netflix</h4>
+          <div class="resource-item">
+            <span class="resource-name">Simplemente Maria (Netflix)</span>
+            <span class="resource-meta">Telenovela format. Slower speech, emotional scenes with visual context -- ideal for comprehension. Latin American Spanish. Good first step into native content.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Club de Cuervos (Netflix)</span>
+            <span class="resource-meta">Mexican Spanish. Sports comedy. Casual, contemporary vocabulary. Best at B1 -- watch after Simplemente Maria and Extra en Espanol.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">La Casa de Papel (Netflix)</span>
+            <span class="resource-meta">Spain Spanish (Castilian accent). Fast-paced, tense, complex plot. Better at B1+ level. Use Language Reactor and dual subtitles.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Narcos (Netflix)</span>
+            <span class="resource-meta">Colombian Spanish, very fast, not designed for learners. Use for ear-training exposure after 50+ hours of easier content. Not a learning tool -- a stretch challenge.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Other Platforms</h4>
+          <div class="resource-item">
+            <span class="resource-name">Telemundo series (Peacock)</span>
+            <span class="resource-meta">Peacock carries Telemundo telenovelas. Search "en espanol" or filter by Spanish language. Clear Latin American Spanish, often slower speech than prime-time dramas.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Univision content (Paramount+)</span>
+            <span class="resource-meta">Paramount+ carries Spanish-language content via their Univision partnership. Filter by language in the browse menu to find current availability.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Disney+ en Espanol</span>
+            <span class="resource-meta">Most Disney and Pixar films can be switched to Spanish audio. Pixar is especially effective -- emotional visual storytelling means you can follow the plot even when you miss words.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Phineas and Ferb en Espanol (Disney+)</span>
+            <span class="resource-meta">Slightly more complex than Peppa Pig. Dubbed in Latin American Spanish. Good for variety in animated content.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-card" data-unit="4">
+      <div class="card-header">
+        <div class="era-label">Technique: Dual Subtitles</div>
+        <h3>Language Reactor and the Dual-Subtitle Method</h3>
+        <p class="description">Language Reactor is a free Chrome extension that adds Spanish and English subtitles simultaneously to Netflix and YouTube, with sentence-by-sentence replay and instant dictionary lookup. It turns passive watching into active language practice.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Why this works for your specific problem</div>
+        <p>You already have strong reading comprehension. Dual subtitles let you read Spanish and quickly glance at English when needed -- which keeps you in the input rather than getting stuck and disengaging. The sentence replay feature turns any show into a shadowing session without any extra setup.</p>
+      </div>
+      <div class="resource-grid">
+        <div class="resource-column">
+          <h4>Setup</h4>
+          <div class="resource-item">
+            <span class="resource-name"><a href="https://www.languagereactor.com" target="_blank">Language Reactor</a> <span class="badge-free">free (base)</span></span>
+            <span class="resource-meta">1. Install from Chrome Web Store. 2. Open Netflix or YouTube. 3. Enable dual subtitles in the extension panel. 4. Set Spanish as primary, English as secondary. Takes 5 minutes.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>How to Use It</h4>
+          <div class="resource-item">
+            <span class="resource-name">The lookup-and-replay loop</span>
+            <span class="resource-meta">When you miss a word: hover the subtitle to see its definition without pausing. Click the subtitle to replay that sentence. Shadow it once. Then continue. Target loop: hear, miss, look up, replay, shadow, continue.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Subtitle Progression</h4>
+          <div class="resource-item">
+            <span class="resource-name">Weeks 1-4: Spanish + English visible</span>
+            <span class="resource-meta">Both subtitle tracks on. Use English when stuck.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Weeks 5-8: Spanish subtitles only</span>
+            <span class="resource-meta">Hide English. Use the dictionary hover only. Test comprehension without the safety net.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Weeks 9+: No subtitles</span>
+            <span class="resource-meta">Pure audio-visual. Enable subtitles only when you miss a key plot point.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       UNIT 5: Kubo Resources
+  ==================================================== -->
+  <section id="unit5" class="section">
+    <div class="section-header">
+      <div class="unit-number">Unit 05</div>
+      <h2>Kubo Resources</h2>
+      <p>Kubo is a digital library platform. Here is what to search for and how to filter for Spanish language learning content -- specific titles vary by library system, but these categories and search strategies work reliably.</p>
+    </div>
+
+    <div class="unit-card" data-unit="5">
+      <div class="card-header">
+        <div class="era-label">Library Platform</div>
+        <h3>Searching Kubo for Spanish Language Learning</h3>
+        <p class="description">Kubo (where available through your library system) typically carries audiobooks, language learning courses, and readers in Spanish. The search strategies below find content even when specific titles are not pre-listed.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Why this works for your specific problem</div>
+        <p>Library access means zero cost for material that would otherwise require purchase or subscription. Audiobooks in particular are valuable for your profile -- they combine reading (your strength) with listening (the channel that needs more work). Checking out one title monthly keeps your input varied without any spending.</p>
+      </div>
+      <div class="resource-grid">
+        <div class="resource-column">
+          <h4>What to Search on Kubo</h4>
+          <div class="resource-item">
+            <span class="resource-name">Filter: Language = Spanish, then search broadly</span>
+            <span class="resource-meta">Set language filter to "Spanish." Search terms: "aprender espanol," "conversacion," "nivel basico," "novela en espanol." Browse what surfaces rather than hunting specific titles.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Subject filter: Language Learning / Language Arts</span>
+            <span class="resource-meta">Look for a Subject or Genre filter. Select "Language Arts" or "Foreign Language." This surfaces course-style books and phrasebooks.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Format filter: Audiobook + Language: Spanish</span>
+            <span class="resource-meta">Search "Spanish stories" with audiobook format selected. Look for short story collections or beginner fiction.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Specific Titles to Request</h4>
+          <div class="resource-item">
+            <span class="resource-name">Short Stories in Spanish (Olly Richards)</span>
+            <span class="resource-meta">Graded reader format. Often available on Overdrive / Libby connected platforms. Request via inter-library loan if not in Kubo directly.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Fluent Forever by Gabriel Wyner</span>
+            <span class="resource-meta">In English, but explains the exact retrieval practice and immersion techniques that match this curriculum. Commonly available in library systems.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Native-language audiobooks you already know</span>
+            <span class="resource-meta">Search for Spanish audiobook versions of books you have already read in English. Familiar stories reduce cognitive load so you can focus entirely on the language.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>Related Free Library Apps</h4>
+          <div class="resource-item">
+            <span class="resource-name">Libby / Overdrive <span class="badge-free">free</span></span>
+            <span class="resource-meta">Most US libraries use Libby. Sign in at libbyapp.com with your library card. Filter audiobooks by Spanish language. Often has more Spanish content than Kubo if your system is connected.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Mango Languages <span class="badge-free">free via library</span></span>
+            <span class="resource-meta">Many US library systems provide free Mango access. Log in at mangolanguages.com with your library card. Full conversation-focused Spanish course. Worth checking immediately.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">Kanopy <span class="badge-free">free via library</span></span>
+            <span class="resource-meta">Free video streaming through many library systems. Search "espanol" or filter by Spanish. Often carries Spanish films, documentaries, and language learning video courses.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       UNIT 6: The Long Game
+  ==================================================== -->
+  <section id="unit6" class="section">
+    <div class="section-header">
+      <div class="unit-number">Unit 06</div>
+      <h2>The Long Game: Staying in the Language</h2>
+      <p>Language learning is not a sprint. This unit is about building a sustainable daily habit, recognizing when to level up, and understanding how your TPRS foundation changes as you advance.</p>
+    </div>
+
+    <div class="unit-card" data-unit="6">
+      <div class="card-header">
+        <div class="era-label">Strategy: Daily Rhythm</div>
+        <h3>The 15-20 Minute Daily Structure</h3>
+        <p class="description">Consistency beats intensity. Twenty minutes every day produces more acquisition than two hours on Saturday. Here is a weekly rhythm that fits into a real schedule without burning out.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Why this works for your specific problem</div>
+        <p>Your brain consolidates language during sleep. Daily practice means daily consolidation cycles. Skipping days breaks the cycle. The goal is not 20 perfect minutes -- it is 20 present minutes, every day, even when you are tired. Bad practice days still beat no practice days. The minimum viable day: 10 Anki reviews and one voice memo sentence. Five minutes. Keeps the streak alive.</p>
+      </div>
+
+      <div class="rhythm-wrap">
+        <table class="rhythm-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Focus</th>
+              <th>Activity</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="day">Monday</td>
+              <td>Output</td>
+              <td>Voice memo describing your weekend. 5 new Anki cards.</td>
+              <td>20 min</td>
+            </tr>
+            <tr>
+              <td class="day">Tuesday</td>
+              <td>Input</td>
+              <td>Dreaming Spanish video. Shadow the last 3 minutes.</td>
+              <td>20 min</td>
+            </tr>
+            <tr>
+              <td class="day">Wednesday</td>
+              <td>Conversation</td>
+              <td>HelloTalk text exchange or italki session.</td>
+              <td>20-45 min</td>
+            </tr>
+            <tr>
+              <td class="day">Thursday</td>
+              <td>Vocabulary</td>
+              <td>Anki review only (no new cards). One Extra en Espanol episode.</td>
+              <td>20 min</td>
+            </tr>
+            <tr>
+              <td class="day">Friday</td>
+              <td>Output</td>
+              <td>5-sentence Spanish journal. Read it aloud after writing.</td>
+              <td>15 min</td>
+            </tr>
+            <tr>
+              <td class="day">Saturday</td>
+              <td>Immersion</td>
+              <td>Spanish show with Language Reactor (30-60 min). Try to shadow one scene.</td>
+              <td>30-60 min</td>
+            </tr>
+            <tr>
+              <td class="day">Sunday</td>
+              <td>Light / Rest</td>
+              <td>TPRS reader chapter or Dreaming Spanish audio on a walk. No active production required.</td>
+              <td>15 min</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="resource-grid">
+        <div class="resource-column">
+          <h4>Habit Anchors</h4>
+          <div class="resource-item">
+            <span class="resource-name">Stack it on an existing habit</span>
+            <span class="resource-meta">Listen to Dreaming Spanish during your morning commute, walk, or workout. Anki during lunch or before bed. Language does not need a dedicated block -- it needs a consistent slot attached to something you already do.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">The minimum viable day</span>
+            <span class="resource-meta">On bad days: 10 Anki reviews and one voice memo sentence. That is it. Five minutes. Keeps the streak alive without burnout. Tomorrow you come back full.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>When You Are Ready to Level Up</h4>
+          <div class="resource-item">
+            <span class="resource-name">Signs you have reached B1</span>
+            <span class="resource-meta">You can describe past events without major pauses. You understand 80%+ of Dreaming Spanish intermediate videos without subtitles. You can hold a 10-minute conversation on a familiar topic without switching to English.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">What changes at B1</span>
+            <span class="resource-meta">Shift from graded readers to native content. Start La Casa de Papel without subtitles. Use italki for harder topics: opinions, hypotheticals, your career, current events.</span>
+          </div>
+        </div>
+        <div class="resource-column">
+          <h4>How TPRS Skills Transfer</h4>
+          <div class="resource-item">
+            <span class="resource-name">What stays the same at every level</span>
+            <span class="resource-meta">The fundamental instinct -- comprehensible input, story-driven learning, not worrying about grammar rules -- works from A1 to C1. Dreaming Spanish scales with you the entire way.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">What shifts as you advance</span>
+            <span class="resource-meta">At B1+, you need more output practice relative to input. You will have more comprehensible input than your production can use. That is the exact challenge you are solving now -- solving it at A2 means you will be ahead of the curve at B1.</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-name">The signal that acquisition is taking hold</span>
+            <span class="resource-meta">When you catch yourself thinking in Spanish before translating -- even for a moment, even for simple phrases -- that is the sign. It happens first in familiar, situational contexts. When it does: keep going, you are on the right path.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       PROGRESS TRACKER
+  ==================================================== -->
+  <section id="tracker" class="section">
+
+    <div class="tracker-hero">
+      <h2>Progress Tracker</h2>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+      <div class="progress-stats">
+        <span><strong id="stat-done">0</strong> completed</span>
+        <span><strong id="stat-remaining">0</strong> remaining</span>
+        <span><strong id="stat-pct">0%</strong> done</span>
+        <button class="btn-reset" onclick="resetTracker()">Reset all</button>
+      </div>
+    </div>
+
+    <!-- Unit 1 -->
+    <div class="tracker-group">
+      <div class="tracker-group-title">
+        <span class="group-dot" style="background:var(--unit1)"></span>
+        Unit 1 -- Comprehensible Input Foundation
+      </div>
+      <div class="tracker-item" data-id="u1-reader-brandon-perro" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-reader">Reader</span> Brandon Brown quiere un perro (Carol Gaab)</span>
+          <span class="item-meta">Natural next step after Esperanza. Same author, lighter vocabulary load.</span>
+        </div>
+        <span class="item-time">3-4 hrs</span>
+      </div>
+      <div class="tracker-item" data-id="u1-reader-brandon-verdad" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-reader">Reader</span> Brandon Brown dice la verdad (Carol Gaab)</span>
+          <span class="item-meta">Sequel with slightly higher complexity.</span>
+        </div>
+        <span class="item-time">3-4 hrs</span>
+      </div>
+      <div class="tracker-item" data-id="u1-reader-patricia" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-reader">Reader</span> Patricia va a California (Carol Gaab)</span>
+          <span class="item-meta">Higher intermediate. Same author voice as Esperanza.</span>
+        </div>
+        <span class="item-time">4-5 hrs</span>
+      </div>
+      <div class="tracker-item" data-id="u1-reader-pobre-ana" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-reader">Reader</span> Pobre Ana (Blaine Ray)</span>
+          <span class="item-meta">Classic TPRS novel. Simple narrator, present tense throughout.</span>
+        </div>
+        <span class="item-time">3-4 hrs</span>
+      </div>
+      <div class="tracker-item" data-id="u1-reader-robo" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-reader">Reader</span> Robo en la Noche (Kristy Placido)</span>
+          <span class="item-meta">Mystery plot. Introduces past tense. Good stretch reader.</span>
+        </div>
+        <span class="item-time">4-5 hrs</span>
+      </div>
+      <div class="tracker-item" data-id="u1-listen-ds-superbeginner" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-listen">Listen</span> Dreaming Spanish: Super Beginner playlist (20 hrs)</span>
+          <span class="item-meta">Free on YouTube. Start here. No translation, just stories.</span>
+        </div>
+        <span class="item-time">20 hrs</span>
+      </div>
+      <div class="tracker-item" data-id="u1-listen-ds-beginner" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-listen">Listen</span> Dreaming Spanish: Beginner playlist (20+ hrs)</span>
+          <span class="item-meta">After Super Beginner. Step up in vocabulary and speed.</span>
+        </div>
+        <span class="item-time">20+ hrs</span>
+      </div>
+      <div class="tracker-item" data-id="u1-listen-cbs" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-listen">Listen</span> Coffee Break Spanish: Season 1 (40 episodes)</span>
+          <span class="item-meta">Free on podcast apps. Clear pacing, well-structured for A2.</span>
+        </div>
+        <span class="item-time">10 hrs</span>
+      </div>
+      <div class="tracker-item" data-id="u1-listen-sp101" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-listen">Listen</span> SpanishPod101: Beginner episodes (free tier)</span>
+          <span class="item-meta">Short situational listening practice. Free tier available.</span>
+        </div>
+        <span class="item-time">5 hrs</span>
+      </div>
+    </div>
+
+    <!-- Unit 2 -->
+    <div class="tracker-group">
+      <div class="tracker-group-title">
+        <span class="group-dot" style="background:var(--unit2)"></span>
+        Unit 2 -- Everyday Situations
+      </div>
+      <div class="tracker-item" data-id="u2-prac-grocery" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-practice">Practice</span> Grocery situation: vocabulary + dialogue memorized</span>
+          <span class="item-meta">Core 10 words and the sample dialogue. Run it before your next grocery trip.</span>
+        </div>
+        <span class="item-time">30 min</span>
+      </div>
+      <div class="tracker-item" data-id="u2-prac-restaurant" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-practice">Practice</span> Restaurant situation: use one Spanish phrase in the wild</span>
+          <span class="item-meta">At any Latin American or Mexican restaurant, use at least one Spanish phrase.</span>
+        </div>
+        <span class="item-time">30 min prep</span>
+      </div>
+      <div class="tracker-item" data-id="u2-prac-directions" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-practice">Practice</span> Directions: Google Maps switched to Spanish for 1 week</span>
+          <span class="item-meta">Change Maps voice language. Repeat directions aloud while driving or walking.</span>
+        </div>
+        <span class="item-time">1 week</span>
+      </div>
+      <div class="tracker-item" data-id="u2-prac-smalltalk-stems" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-practice">Practice</span> Small talk: daily sentence stems for 1 week</span>
+          <span class="item-meta">3 stems per morning: "Ayer yo...", "Hoy voy a...", "Me gusta... porque..."</span>
+        </div>
+        <span class="item-time">2 min/day</span>
+      </div>
+      <div class="tracker-item" data-id="u2-explore-anki-situational" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-explore">Explore</span> Anki: Download situational vocabulary decks</span>
+          <span class="item-meta">Free on AnkiWeb. Search "Spanish grocery," "Spanish restaurant," "Spanish directions."</span>
+        </div>
+        <span class="item-time">30 min setup</span>
+      </div>
+    </div>
+
+    <!-- Unit 3 -->
+    <div class="tracker-group">
+      <div class="tracker-group-title">
+        <span class="group-dot" style="background:var(--unit3)"></span>
+        Unit 3 -- Speaking and Retrieval Practice
+      </div>
+      <div class="tracker-item" data-id="u3-prac-shadow-week1" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-practice">Practice</span> Shadowing: first week (DS Super Beginner, 0.75x)</span>
+          <span class="item-meta">10-15 min/day. Pick one video and shadow the last 3 minutes.</span>
+        </div>
+        <span class="item-time">1 hr/week</span>
+      </div>
+      <div class="tracker-item" data-id="u3-prac-shadow-4weeks" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-practice">Practice</span> Shadowing: 4-week daily streak completed</span>
+          <span class="item-meta">Daily 10-15 min shadowing for 4 consecutive weeks.</span>
+        </div>
+        <span class="item-time">4 weeks</span>
+      </div>
+      <div class="tracker-item" data-id="u3-prac-voicememo-7days" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-practice">Practice</span> Voice memos: first 7-day streak</span>
+          <span class="item-meta">2-3 min recording each day. Any topic. No stopping for mistakes.</span>
+        </div>
+        <span class="item-time">3 min/day</span>
+      </div>
+      <div class="tracker-item" data-id="u3-prac-journal-1week" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-practice">Practice</span> Spanish journal: first week (5 sentences/day)</span>
+          <span class="item-meta">Write, then read aloud. Post one entry to italki Notebook for corrections.</span>
+        </div>
+        <span class="item-time">10 min/day</span>
+      </div>
+      <div class="tracker-item" data-id="u3-explore-lang-transfer" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-explore">Explore</span> Language Transfer: Complete all 40 episodes</span>
+          <span class="item-meta">Free audio course. Forces you to produce Spanish before hearing the answer.</span>
+        </div>
+        <span class="item-time">8-10 hrs</span>
+      </div>
+      <div class="tracker-item" data-id="u3-explore-italki-setup" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-explore">Explore</span> italki: Create account and book first session</span>
+          <span class="item-meta">Community tutors: $8-15/hr. Tell tutor about the comprehension-production gap.</span>
+        </div>
+        <span class="item-time">1 hr session</span>
+      </div>
+      <div class="tracker-item" data-id="u3-explore-hellotalk" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-explore">Explore</span> HelloTalk: Find first language exchange partner</span>
+          <span class="item-meta">Free base tier. Text exchange first, then audio when comfortable.</span>
+        </div>
+        <span class="item-time">30 min setup</span>
+      </div>
+      <div class="tracker-item" data-id="u3-explore-anki-5000" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-explore">Explore</span> Anki: Install and set up Spanish 5000 deck</span>
+          <span class="item-meta">Free on desktop/Android. Limit to 15 new cards per day. Review every day.</span>
+        </div>
+        <span class="item-time">30 min setup</span>
+      </div>
+      <div class="tracker-item" data-id="u3-prac-5min-challenge" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-practice">Practice</span> First 5-minute challenge recording</span>
+          <span class="item-meta">Talk for 5 uninterrupted minutes in Spanish. Record and count pauses.</span>
+        </div>
+        <span class="item-time">5 min</span>
+      </div>
+    </div>
+
+    <!-- Unit 4 -->
+    <div class="tracker-group">
+      <div class="tracker-group-title">
+        <span class="group-dot" style="background:var(--unit4)"></span>
+        Unit 4 -- Shows and Immersion
+      </div>
+      <div class="tracker-item" data-id="u4-watch-extra-all" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-watch">Watch</span> Extra en Espanol: All 13 episodes</span>
+          <span class="item-meta">Free on YouTube. Best first show. Watch all before anything else.</span>
+        </div>
+        <span class="item-time">3 hrs total</span>
+      </div>
+      <div class="tracker-item" data-id="u4-watch-peppa20" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-watch">Watch</span> Peppa Pig en Espanol: 20 episodes</span>
+          <span class="item-meta">Free on YouTube. Simple vocabulary, clear pronunciation.</span>
+        </div>
+        <span class="item-time">2 hrs total</span>
+      </div>
+      <div class="tracker-item" data-id="u4-explore-lang-reactor" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-explore">Explore</span> Language Reactor: Install and configure</span>
+          <span class="item-meta">Free Chrome extension. Enable dual subtitles on Netflix and YouTube.</span>
+        </div>
+        <span class="item-time">15 min setup</span>
+      </div>
+      <div class="tracker-item" data-id="u4-watch-simplemente" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-watch">Watch</span> Simplemente Maria (Netflix): First 5 episodes</span>
+          <span class="item-meta">Slower speech, emotional scenes. Great with dual subtitles.</span>
+        </div>
+        <span class="item-time">4 hrs</span>
+      </div>
+      <div class="tracker-item" data-id="u4-watch-cuervos" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-watch">Watch</span> Club de Cuervos (Netflix): Season 1</span>
+          <span class="item-meta">Mexican Spanish. Casual, contemporary vocabulary. Best at B1.</span>
+        </div>
+        <span class="item-time">8 hrs</span>
+      </div>
+      <div class="tracker-item" data-id="u4-watch-casapapel" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-watch">Watch</span> La Casa de Papel (Netflix): Season 1</span>
+          <span class="item-meta">Spain Spanish. Fast-paced. Best at B1+. Use Language Reactor.</span>
+        </div>
+        <span class="item-time">8 hrs</span>
+      </div>
+      <div class="tracker-item" data-id="u4-prac-dual-subs-1month" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-practice">Practice</span> Dual subtitle progression: 1 month with both tracks</span>
+          <span class="item-meta">Spanish + English visible for one month. Then transition to Spanish only.</span>
+        </div>
+        <span class="item-time">1 month</span>
+      </div>
+    </div>
+
+    <!-- Unit 5 -->
+    <div class="tracker-group">
+      <div class="tracker-group-title">
+        <span class="group-dot" style="background:var(--unit5)"></span>
+        Unit 5 -- Kubo and Library Resources
+      </div>
+      <div class="tracker-item" data-id="u5-explore-kubo-search" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-explore">Explore</span> Kubo: Search Spanish audiobooks and borrow 1 title</span>
+          <span class="item-meta">Filter: Language = Spanish, Format = Audiobook. Browse and check out.</span>
+        </div>
+        <span class="item-time">30 min</span>
+      </div>
+      <div class="tracker-item" data-id="u5-explore-libby" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-explore">Explore</span> Libby / Overdrive: Set up with library card</span>
+          <span class="item-meta">Free. libbyapp.com -- sign in with your library card. Search Spanish audiobooks.</span>
+        </div>
+        <span class="item-time">20 min setup</span>
+      </div>
+      <div class="tracker-item" data-id="u5-explore-mango" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-explore">Explore</span> Mango Languages: Activate via library card</span>
+          <span class="item-meta">Free through many US libraries. Conversation-focused Spanish course.</span>
+        </div>
+        <span class="item-time">30 min setup</span>
+      </div>
+      <div class="tracker-item" data-id="u5-explore-kanopy" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-explore">Explore</span> Kanopy: Browse Spanish-language films</span>
+          <span class="item-meta">Free video streaming via library. Search "espanol" or filter by language.</span>
+        </div>
+        <span class="item-time">30 min</span>
+      </div>
+      <div class="tracker-item" data-id="u5-reader-short-stories" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-reader">Reader</span> Short Stories in Spanish (Olly Richards)</span>
+          <span class="item-meta">Request via Kubo, Libby, or inter-library loan. Graded reader format.</span>
+        </div>
+        <span class="item-time">5-6 hrs</span>
+      </div>
+    </div>
+
+    <!-- Unit 6 -->
+    <div class="tracker-group">
+      <div class="tracker-group-title">
+        <span class="group-dot" style="background:var(--unit6)"></span>
+        Unit 6 -- The Long Game
+      </div>
+      <div class="tracker-item" data-id="u6-prac-first-full-week" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-practice">Practice</span> Weekly rhythm: Complete first full Mon-Sun cycle</span>
+          <span class="item-meta">Follow the daily schedule from Unit 6 for all 7 days.</span>
+        </div>
+        <span class="item-time">1 week</span>
+      </div>
+      <div class="tracker-item" data-id="u6-prac-30day-streak" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-practice">Practice</span> 30-day daily habit streak</span>
+          <span class="item-meta">Any Spanish activity, every day. Minimum: 5 min Anki + 1 voice memo sentence.</span>
+        </div>
+        <span class="item-time">30 days</span>
+      </div>
+      <div class="tracker-item" data-id="u6-prac-b1-check" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-practice">Practice</span> B1 readiness self-check</span>
+          <span class="item-meta">Can you hold a 10-min conversation? Understand 80% of DS Intermediate without subtitles?</span>
+        </div>
+        <span class="item-time">10 min</span>
+      </div>
+      <div class="tracker-item" data-id="u6-explore-fluent-forever" onclick="toggleItem(this)">
+        <input type="checkbox" onclick="event.stopPropagation()">
+        <div class="item-content">
+          <span class="item-name"><span class="badge-type badge-explore">Explore</span> Read Fluent Forever by Gabriel Wyner</span>
+          <span class="item-meta">Check Kubo or Libby. Explains the retrieval and immersion science behind this curriculum.</span>
+        </div>
+        <span class="item-time">6-8 hrs</span>
+      </div>
+    </div>
+
+  </section><!-- /tracker -->
+
+</main><!-- /content -->
+
+<!-- ============================================================
+     JavaScript
+============================================================ -->
+<script>
+  /* ----------------------------------------------------------
+     Section navigation
+  ---------------------------------------------------------- */
+  function showSection(id, btn) {
+    // Hide all sections
+    document.querySelectorAll('.section').forEach(function(s) {
+      s.classList.remove('active');
+    });
+    // Deactivate all nav buttons
+    document.querySelectorAll('.nav button').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    // Show target
+    var target = document.getElementById(id);
+    if (target) { target.classList.add('active'); }
+    if (btn)    { btn.classList.add('active'); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ----------------------------------------------------------
+     Progress Tracker -- localStorage persistence
+  ---------------------------------------------------------- */
+  var STORAGE_KEY = 'spanish-curriculum-v1';
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // localStorage unavailable -- silently continue
+    }
+  }
+
+  function initTracker() {
+    var state = loadState();
+    document.querySelectorAll('.tracker-item').forEach(function(item) {
+      var id  = item.getAttribute('data-id');
+      var cb  = item.querySelector('input[type="checkbox"]');
+      if (state[id]) {
+        cb.checked = true;
+        item.classList.add('checked');
+      }
+    });
+    updateStats();
+  }
+
+  function toggleItem(item) {
+    var cb    = item.querySelector('input[type="checkbox"]');
+    var id    = item.getAttribute('data-id');
+    cb.checked = !cb.checked;
+    item.classList.toggle('checked', cb.checked);
+    var state = loadState();
+    if (cb.checked) {
+      state[id] = true;
+    } else {
+      delete state[id];
+    }
+    saveState(state);
+    updateStats();
+  }
+
+  function updateStats() {
+    var items     = document.querySelectorAll('.tracker-item');
+    var total     = items.length;
+    var done      = 0;
+    items.forEach(function(item) {
+      if (item.querySelector('input[type="checkbox"]').checked) { done++; }
+    });
+    var remaining = total - done;
+    var pct       = total > 0 ? Math.round((done / total) * 100) : 0;
+
+    document.getElementById('progress-bar').style.width  = pct + '%';
+    document.getElementById('stat-done').textContent      = done;
+    document.getElementById('stat-remaining').textContent = remaining;
+    document.getElementById('stat-pct').textContent       = pct + '%';
+  }
+
+  function resetTracker() {
+    if (!confirm('Reset all progress? This cannot be undone.')) { return; }
+    document.querySelectorAll('.tracker-item').forEach(function(item) {
+      item.querySelector('input[type="checkbox"]').checked = false;
+      item.classList.remove('checked');
+    });
+    saveState({});
+    updateStats();
+  }
+
+  /* ----------------------------------------------------------
+     Initialize on DOM ready
+  ---------------------------------------------------------- */
+  document.addEventListener('DOMContentLoaded', function() {
+    initTracker();
+  });
+</script>
+
+</body>
+</html>
